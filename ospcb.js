@@ -21,7 +21,6 @@ const rsaPrivateKey = fs.readFileSync(
   "utf8",
 );
 
-
 async function mainOspcbDataSendHandler() {
   try {
     // ✅ FETCH FIRST
@@ -49,30 +48,30 @@ async function mainOspcbDataSendHandler() {
     let heading = `SITE_ID,SITE_UID,MONITORING_UNIT_ID,ANALYZER_ID,PARAMETER_ID,PARAMETER_NAME,READING,UNIT_ID,DATA_QUALITY_CODE,RAW_READING,UNIX_TIMESTAMP,CALIBRATION_FLAG,MAINTENANCE_FLAG`;
 
     let fileData = `BIRAMITRAPUR LIMESTONE
-Odisha
-Odisha, India
-India
-    1    1
-  1251PM10             PM10     analyzer_672          3          0     0
-4180PM10     010.0143499 76.3921148
-  1391PM2.5            PM2.5    analyzer_672          3          0     0  
-4180PM2.5    010.0143499 76.3921148
-  1351NOx              Nox      analyzer_249          3          0     0  
-4180Nox      010.0143499 76.3921148
-  1041CO               CO       analyzer_249          3          0     0  
-4180CO       010.0143499 76.3921148
-  1011SO2              SO2      analyzer_249          3          0     0  
-4180SO2      010.0143499 76.3921148
-01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
-U  ${pm10Data}
-01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
-U  ${pm25Data}
-01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
-U  ${noxData}
-01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
-U  ${coData}
-01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
-U  ${soxData}`;
+    Odisha
+    Odisha, India
+    India
+        1    1
+      1251PM10             PM10     analyzer_672          3          0     0
+    4180PM10     010.0143499 76.3921148
+      1391PM2.5            PM2.5    analyzer_672          3          0     0  
+    4180PM2.5    010.0143499 76.3921148
+      1351NOx              Nox      analyzer_249          3          0     0  
+    4180Nox      010.0143499 76.3921148
+      1041CO               CO       analyzer_249          3          0     0  
+    4180CO       010.0143499 76.3921148
+      1011SO2              SO2      analyzer_249          3          0     0  
+    4180SO2      010.0143499 76.3921148
+    01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
+    U  ${pm10Data}
+    01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
+    U  ${pm25Data}
+    01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
+    U  ${noxData}
+    01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
+    U  ${coData}
+    01 4180    118 7111250 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1   1   0    1
+    U  ${soxData}`;
 
     const ts = moment().format("YYYYMMDDHHmmss");
     const encryptedData = Encrypt.encryptUsingAES(key, fileData);
