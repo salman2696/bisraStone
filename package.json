@@ -4,8 +4,8 @@
   "main": "ospcb.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node ospcb.js",
-    "dev": "nodemon ospcb.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
